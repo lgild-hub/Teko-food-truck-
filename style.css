@@ -1,0 +1,180 @@
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    line-height: 1.6;
+    
+    /* --- FONDO CON IMAGEN LOCAL (Revisa este bloque) --- */
+    background-color: #f0fff0; /* <-- Solución de contingencia: Fondo verde muy claro si falla la imagen */
+    background-image: url('fondo_teko.png'); 
+    background-size: cover; 
+    background-position: center; 
+    background-attachment: fixed; 
+    
+    position: relative; 
+    overflow-x: hidden; 
+}
+
+/* Pseudo-elemento para el DESENFOQUE */
+body::before {
+    content: '';
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(8px); 
+    -webkit-backdrop-filter: blur(8px); 
+    z-index: -1; 
+}
+
+/* Aseguramos que el contenido esté por encima del fondo y su superposición */
+header, nav, .container, footer {
+    position: relative;
+    z-index: 1; 
+}
+
+/* --- ESTILOS DE NAVEGACIÓN (BOTONES VERDES/BLANCOS ORIGINALES) --- */
+nav {
+    background-color: transparent; 
+    text-align: center;
+    padding: 20px 0;
+    margin-bottom: 20px;
+}
+nav a { 
+    background-color: white; 
+    color: #4CAF50; 
+    text-decoration: none;
+    padding: 10px 20px;
+    margin: 0 5px;
+    display: inline-block;
+    font-weight: bold;
+    border-radius: 25px; 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); 
+    transition: all 0.3s ease; 
+    border: 2px solid #4CAF50; 
+}
+nav a:hover {
+    background-color: #4CAF50; 
+    color: white; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* --- ESTILOS GENERALES Y DE CONTENEDOR --- */
+header {
+    background-color: rgba(76, 175, 80, 0.85); 
+    color: white;
+    padding: 40px 0;
+    text-align: center;
+}
+header h1 {
+    margin: 0;
+    font-size: 3em;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); 
+}
+.container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.95); 
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+section {
+    padding: 30px 0;
+    border-bottom: 1px dashed #cfd8dc;
+}
+section:last-of-type {
+    border-bottom: none;
+}
+h2 {
+    color: #4CAF50;
+    border-bottom: 3px solid #FFC107; 
+    padding-bottom: 10px;
+    margin-top: 0;
+    font-size: 2em;
+}
+
+/* --- ESTILO PARA EL CONTENIDO DE PROPUESTA ÚNICA (UNIFICADO) --- */
+.unique-proposal {
+    padding: 20px;
+    background-color: #F1F8E9;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+.unique-proposal h3 {
+    color: #388E3C;
+    margin-top: 0;
+    border-bottom: 1px dotted #ccc;
+    padding-bottom: 5px;
+}
+
+/* --- ESTILOS DE ENLACES DEL MENÚ (BOTONES AMARILLOS) --- */
+.menu-images {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center; 
+    gap: 20px; 
+}
+/* Estilos específicos para los botones de menú */
+.menu-images a {
+    background-color: #FFC107; 
+    color: #333; 
+    text-decoration: none;
+    padding: 15px 30px;
+    margin: 10px 0;
+    display: inline-block;
+    font-weight: bold;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15); 
+    transition: all 0.3s ease; 
+    border: 2px solid #FF9800;
+    font-size: 1.1em;
+    flex-grow: 1;
+    text-align: center;
+    max-width: 45%;
+}
+
+.menu-images a:hover {
+    background-color: #FF9800;
+    color: white;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+    .menu-images a { 
+        max-width: 90%; 
+    }
+}
+
+/* --- ESTILOS DE CONTACTO Y FOOTER --- */
+input[type="text"], input[type="email"], textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+input[type="submit"] {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1em;
+    border-radius: 4px;
+}
+input[type="submit"]:hover {
+    background-color: #388E3C;
+}
+footer {
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 25px 0;
+    margin-top: 20px;
+}
